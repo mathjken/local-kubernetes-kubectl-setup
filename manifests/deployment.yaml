@@ -2,8 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-deployment
+  namespace: kubernetes-lab
   labels:
-    app: nginx
+    app: nginx-deployment
 spec:
   replicas: 3
   selector:
@@ -19,6 +20,33 @@ spec:
           image: nginx:latest
           ports:
             - containerPort: 80
+              name: http
+
+          envFrom:
+            - configMapRef:
+                name: nginx-config
+
+          env:
+            - name: APP_DEMO_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: nginx-secret
+                  key: APP_DEMO_TOKEN
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
           resources:
             requests:
               cpu: "100m"
