@@ -26,12 +26,17 @@ The project also demonstrates troubleshooting an invalid container image that ca
 local-kubernetes-kubectl-setup/
 ├── README.md
 ├── manifests/
+│   ├── namespace.yaml
+│   ├── configmap.yaml
+│   ├── secret.yaml
 │   ├── pod.yaml
 │   ├── deployment.yaml
 │   ├── service.yaml
+│   ├── hpa.yaml
 │   └── broken-pod.yaml
 ├── docs/
-│   └── troubleshooting-log.md
+│   ├── troubleshooting-log.md
+│   └── kubectl-output-evidence.md
 └── screenshots/
 ```
 
@@ -385,18 +390,22 @@ Through this project, I gained practical experience in:
 
 ## Evidence
 
-Project screenshots are stored in the `screenshots/` directory.
+Project screenshots are stored in the `screenshots/` directory. Actual Kubernetes command outputs are recorded in `docs/kubectl-output-evidence.md`.
 
-The evidence documents:
+The evidence covers:
 
 - Local Kubernetes environment verification.
-- Pod and Deployment creation.
-- Service connectivity and HTTP response.
+- Namespace, ConfigMap and Secret creation.
+- Pod and Deployment status.
+- Service configuration, endpoints and HTTP connectivity.
 - Resource requests and limits.
+- Readiness and liveness probes.
+- Metrics Server and CPU/memory utilisation.
+- HPA configuration and current scaling status.
+- HPA scale-up under CPU load and scale-down after the load was removed.
 - Image-pull troubleshooting and recovery.
-- Namespaced application deployment and Service connectivity.
 
-Additional evidence for Metrics Server, health probes and HPA scale-up/scale-down is being organised as part of the project documentation.
+The command-output evidence complements the screenshots and documents the observed state of the running Minikube cluster.
 
 ## Conclusion
 
